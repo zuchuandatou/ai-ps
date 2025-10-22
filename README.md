@@ -12,6 +12,12 @@ Core components
 - **Amazon SQS** — used for async edits (prefer FIFO queues so edits for one image are processed serially).
 - **Amazon API Gateway + Cognito** — HTTP API front and JWT authorizer for client requests (Lambda reads `requestContext.authorizer.jwt.claims`).
 
+### AWS architecture diagram
+
+Below is the system architecture diagram illustrating how the frontend, Cognito, API Gateway, Lambda (main), SQS, Lambda (worker), Bedrock, and S3 interact.
+
+![AWS architecture diagram](/static/aws-arch.png)
+
 Region
 
 This code is written to assume Bedrock and related resources operate in `us-east-1` by default; the environment variables can override this.
